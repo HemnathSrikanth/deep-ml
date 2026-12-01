@@ -1,11 +1,14 @@
-import numpy as np
-def matrix_dot_vector(a: list[list[int|float]], b: list[int|float]) -> list[int|float]:
-    # Return a list where each element is the dot product of a row of 'a' with 'b'.
-    # If the number of columns in 'a' does not match the length of 'b', return -1.
-    a = np.array(a)
-    b = np.array(b)
-    a_dim = a.shape
-    b_dim = b.shape
-    if a_dim[-1] != b_dim[0]:
-        return -1
-    return np.matmul(a,b)
+import torch
+
+def matrix_dot_vector(a, b) -> torch.Tensor:
+    """
+    Compute the product of matrix `a` and vector `b` using PyTorch.
+    Inputs can be Python lists, NumPy arrays, or torch Tensors.
+    Returns a 1-D tensor of length m, or tensor(-1) if dimensions mismatch.
+    """
+    # Your implementation here
+    dim_a = a.shape
+    dim_b = b.shape
+    if dim_a[-1] != dim_b[0]:
+        return torch.tensor(-1)
+    return torch.matmul(a,b)
